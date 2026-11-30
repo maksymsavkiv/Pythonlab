@@ -1,0 +1,11 @@
+{% extends "monitoring/base.html" %}
+{% block title %}Нове вимірювання{% endblock %}
+{% block content %}
+<h1>Додати вимірювання</h1>
+<p>Оберіть власний пристрій. Час вводиться за Europe/Kyiv.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Зберегти</button>
+</form>
+{% endblock %}

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
@@ -10,6 +11,7 @@ class Tag(models.Model):
 class Device(models.Model):
     name = models.CharField(max_length=80)
     serial = models.CharField(max_length=40, unique=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="devices", null=True, blank=True)
     tags = models.ManyToManyField(Tag, blank=True, related_name="devices")
 
     def __str__(self):

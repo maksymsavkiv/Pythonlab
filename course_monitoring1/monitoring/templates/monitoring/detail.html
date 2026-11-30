@@ -8,7 +8,7 @@
 <h2>Вимірювання</h2>
 <table><thead><tr><th>Час</th><th>Температура</th></tr></thead><tbody>
 {% for measurement in measurements %}
-<tr><td>{{ measurement.measured_at|date:"d.m.Y H:i" }}</td><td>{{ measurement.temperature }} °C</td></tr>
+<tr><td>{{ measurement.measured_at|date:"d.m.Y H:i" }}</td><td>{{ measurement.temperature }} °C {% if measurement.temperature > 42 %}<strong class="over-limit">Перевищення порога</strong>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="2">немає даних</td></tr>{% endfor %}
 </tbody></table>
 <a href="{% url 'monitoring:index' %}">До переліку пристроїв</a>

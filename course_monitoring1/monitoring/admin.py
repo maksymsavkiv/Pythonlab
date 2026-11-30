@@ -3,7 +3,7 @@ from .models import Device
 
 @admin.register(Device)
 class DeviceAdmin(admin.ModelAdmin):
-    list_display = ["name", "serial"]
+    list_display = ["name", "serial", "owner"]
     search_fields = ["name", "serial"]
 
 from .models import Tag, Passport, Measurement
